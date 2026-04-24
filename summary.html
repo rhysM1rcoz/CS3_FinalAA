@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Order Summary</title>
+  <style>
+    body {
+      font-family: Arial;
+      background-color: #f4f4f4;
+      padding: 50px;
+    }
+
+    .summaryBox {
+      width: 400px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      color: #2e7d32;
+      border-bottom: 2px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    p {
+      line-height: 1.6;
+      font-size: 16px;
+    }
+
+    .total {
+      font-weight: bold;
+      font-size: 18px;
+      color: #d32f2f;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="summaryBox">
+  <h2>Order Summary</h2>
+
+  <p><strong>Customer Name:</strong> <span id="displayName"></span></p>
+  <p><strong>Product:</strong> <span id="displayProduct"></span></p>
+  <p><strong>Quantity:</strong> <span id="displayQty"></span></p>
+  <p class="total">Total Amount: PHP <span id="displayTotal"></span></p>
+  <p><strong>Pickup Method:</strong> <span id="displayPickup"></span></p>
+
+  <p id="addressSection" style="display:none;">
+    <strong>Address:</strong> <span id="displayAddress"></span>
+  </p>
+
+  <hr>
+
+  <p><em>Thank you for supporting our S.T.E.M. Fair project!</em></p>
+
+  <button onclick="window.location.href='preorder.html'" style="width:100%; padding:10px;">
+    Place Another Order
+  </button>
+</div>
+
+<script>
+
+    //gets cookies
+    function getCookie(name) {
+        let cookies = document.cookie.split(';');
+
+        for (let i = 0; i < cookies.length; i++) {
+            let pair = cookies[i].split('=');
+
+            if (name === pair[0].trim()) {
+                return pair[1];
+            }
+        }
+
+        return "";
+    }
+
+    // shows order receipt 
+    window.onload = function () {
+
+        let name = getCookie("customerName");
+        let product = localStorage.getItem("variant");
+        let qty = localStorage.getItem("quantity");
+        let pickup = localStorage.getItem("pickup");
+        let address = localStorage.getItem("address");
+
+        let price = 0;
+
+        if (product === "50 pcs (PHP 80)") {
+            price = 80;
+        } else if (product === "80 pcs (PHP 136)") {
+            price = 136;
+        }
+
+        let total = price * Number(qty);
+
+        document.getElementById("displayName").innerText = name;
+        document.getElementById("displayProduct").innerText = product;
+        document.getElementById("displayQty").innerText = qty;
+        document.getElementById("displayTotal").innerText = total;
+        document.getElementById("displayPickup").innerText = pickup;
+
+        if (pickup === "Delivery") {
+            document.getElementById("addressSection").style.display = "block";
+            document.getElementById("displayAddress").innerText = address;
+        }
+    }
+</script>
+
+</body>
+</html>
